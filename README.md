@@ -26,6 +26,9 @@ Work in progress. Built step by step, with each step committed as it is finished
 
 \- Saves the results to `lesotho\_rainfall.csv`
 
+\- Loads the results into a SQLite database (`climate.db`), keeping history without duplicates
+\- Loads the results into a SQLite database (`climate.db`), keeping history without duplicates
+
 
 
 \## How to run it
@@ -36,7 +39,8 @@ You need Python 3 installed. No extra packages are needed.
 
 
 
-&#x20;   python ingest.py
+&#x20;      python ingest.py
+    python load.py
 
 
 
@@ -52,7 +56,8 @@ You need Python 3 installed. No extra packages are needed.
 
 
 
-\- The CSV is overwritten on every run, so history older than 30 days is lost
+\- - The CSV is overwritten on every run, but the SQLite database keeps the full history
+- The pipeline must be run manually for now
 
 \- Only rainfall is collected so far
 
@@ -61,8 +66,7 @@ You need Python 3 installed. No extra packages are needed.
 \## Roadmap
 
 
-
-\- \[ ] Store history in PostgreSQL instead of overwriting a file
+\- \[ ]- [x] Store history in a database instead of overwriting a file (SQLite for now, PostgreSQL later)
 
 \- \[ ] Add temperature and river flow data
 
